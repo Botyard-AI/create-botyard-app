@@ -206,12 +206,14 @@ describe("catches what is wrong", () => {
 describe.skipIf(process.platform !== "linux")("--browser", () => {
   // What the Bot Page proxy does: it signs the viewer in, sets x-forwarded-user
   // itself, and passes the request on. Here the viewer is always the bot.
+  // It only ever forwards to the app on loopback: the host and port are fixed,
+  // and the request supplies just the path.
   async function botPageProxy(target: string): Promise<string> {
+    const port = Number(new URL(target).port)
     const server = createServer((req, res) => {
       const headers = { ...req.headers, "x-forwarded-user": "bot+bot-dev@bots.botyard.internal" }
       const upstream = request(
-        new URL(req.url ?? "/", target),
-        { method: req.method, headers },
+        { hostname: "127.0.0.1", port, path: req.url ?? "/", method: req.method, headers },
         (up) => {
           res.writeHead(up.statusCode ?? 502, up.headers)
           up.pipe(res)
