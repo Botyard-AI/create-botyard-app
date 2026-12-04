@@ -30,7 +30,12 @@ Packages are released separately. A release section is headed
   `https://blocks.botyard.io` by `registry.yml` behind the `blocks-publish`
   environment. CI adds each block to a generated app and runs its checks. See
   `docs/blocks.md`.
-- The `full-app` template can be run and debugged the same way in every app.
+
+## [create-botyard-app@0.1.4] - 2026-12-04
+
+### Added
+
+- The `full-app` template: every app can be run and debugged the same way.
   - `GET /api/ready` checks that Botyard answers and that the built UI loaded. It
     answers 503 naming the failed check. `GET /api/health` stays a cheap
     liveness check.
@@ -44,7 +49,7 @@ Packages are released separately. A release section is headed
   - Recent requests and errors are kept in `data/trace.jsonl`, capped and
     rotated, and never served. `npm run trace` prints them.
   - The README has a "When the app misbehaves" section.
-- The `full-app` template has `npm run smoke`: it checks health, readiness,
+- The `full-app` template: `npm run smoke` checks health, readiness,
   the UI, `/api/me` and that a members-only route refuses an outsider, prints
   a pass/fail table and exits 1 on a failure. `-- --browser` prints the same
   checks for a browser signed in to the published Bot Page as the bot. CI runs
