@@ -62,8 +62,10 @@ exits 1 when a check fails, so it also works in CI.
 - **At the Bot Page:** Botyard signs every visitor in and sets
   `x-forwarded-user` itself, so a script can't pretend to be someone. Open
   the page in a browser signed in as the bot (the `botyard-botpages` skill's
-  self-view), then evaluate the function `npm run smoke -- --browser` prints
-  in that tab. It runs the same checks there and resolves to them as JSON. The bot is the
+  self-view), then evaluate the function `npm run -s smoke -- --browser`
+  prints in that tab. Keep the `-s`: without it npm prints its own
+  `> app@version smoke` lines first, and those aren't part of the function.
+  It runs the same checks there and resolves to them as JSON. The bot is the
   outsider: it is not an org member, so `guard` passing proves the
   members-only route and the proxy together, and `me` must say `bot`.
 

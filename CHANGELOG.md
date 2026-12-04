@@ -31,6 +31,13 @@ Packages are released separately. A release section is headed
   environment. CI adds each block to a generated app and runs its checks. See
   `docs/blocks.md`.
 
+### Fixed
+
+- The `full-app` template: the README and `scripts/smoke.ts` now say
+  `npm run -s smoke -- --browser`. Without `-s`, npm prints its own banner
+  before the function, so pasting the whole output into a browser evaluate
+  call failed.
+
 ## [create-botyard-app@0.1.4] - 2026-12-04
 
 ### Added

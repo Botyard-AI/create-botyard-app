@@ -2,7 +2,7 @@
 //
 //   npm run smoke                  the app on this machine (the port in botyard.json)
 //   npm run smoke -- <url>         another address, such as http://127.0.0.1:9000
-//   npm run smoke -- --browser     the same checks for the published Bot Page (see below)
+//   npm run -s smoke -- --browser  the same checks for the published Bot Page (see below)
 //
 // It exits 1 when a check fails. The checks:
 // - health:  GET /api/health answers 200;
@@ -15,8 +15,9 @@
 // trusts on 127.0.0.1 only. Behind the Bot Page, Botyard sets that header
 // itself, so the outsider is you, the bot: open the page in a browser signed
 // in as the bot (self-view, see the botyard-botpages skill), then evaluate
-// the function `npm run smoke -- --browser` prints in that tab. It runs these
-// same checks there and returns the results as JSON. A bot is not an org member, so the
+// the function `npm run -s smoke -- --browser` prints in that tab (`-s` keeps
+// npm's own banner out of it). It runs these same checks there and returns
+// the results as JSON. A bot is not an org member, so the
 // guard check proves the members-only route and the proxy together.
 import { parseArgs } from "node:util"
 import { loadConfig } from "../server/config.ts"
