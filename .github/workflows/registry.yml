@@ -38,7 +38,7 @@ jobs:
           persist-credentials: false
       - uses: pnpm/action-setup@v6.1.1
       # No dependency cache when publishing: a poisoned cache must not reach users.
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
@@ -68,7 +68,7 @@ jobs:
         with:
           persist-credentials: false
       - uses: pnpm/action-setup@v6.1.1
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
