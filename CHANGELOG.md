@@ -31,6 +31,8 @@ Packages are released separately. A release section is headed
   environment. CI adds each block to a generated app and runs its checks. See
   `docs/blocks.md`.
 
+## [create-botyard-app@0.1.5] - 2026-12-14
+
 ### Fixed
 
 - The `full-app` template: the README and `scripts/smoke.ts` now say
